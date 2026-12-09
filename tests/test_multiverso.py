@@ -50,6 +50,13 @@ class TestMultiverso(unittest.TestCase):
         self.assertIn("Heimdall", heroes)
         self.assertEqual(contar_heroes("Tierra-Asgard"), 3)
 
+    def test_universo_aracnida(self):
+        heroes = obtener_heroes("Tierra-Arácnida")
+
+        self.assertIn("Spider-Man", heroes)
+        self.assertIn("Miles Morales", heroes)
+        self.assertEqual(contar_heroes("Tierra-Arácnida"), 2)
+
 
 if __name__ == "__main__":
     unittest.main()
