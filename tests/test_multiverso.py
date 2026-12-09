@@ -57,6 +57,14 @@ class TestMultiverso(unittest.TestCase):
         self.assertIn("Miles Morales", heroes)
         self.assertEqual(contar_heroes("Tierra-Arácnida"), 2)
 
+    def test_universo_mistico(self):
+        heroes = obtener_heroes("Tierra-Mística")
+
+        self.assertIn("Doctor Strange", heroes)
+        self.assertIn("Wong", heroes)
+        self.assertIn("America Chavez", heroes)
+        self.assertEqual(contar_heroes("Tierra-Mística"), 3)
+
 
 if __name__ == "__main__":
     unittest.main()
