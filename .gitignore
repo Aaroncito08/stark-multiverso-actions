@@ -9,3 +9,6 @@ venv/
 # Archivos del sistema
 .DS_Store
 Thumbs.db
+
+# Informe generado automaticamente
+informe_multiverso.txt

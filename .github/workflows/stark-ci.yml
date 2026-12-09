@@ -5,23 +5,22 @@ on:
   push:
     branches:
       - main
-
   pull_request:
     branches:
       - main
-
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  comprobar-multiverso:
-    name: Comprobar seguridad del multiverso
+
+  validar-codigo:
+    name: Validar sintaxis Python
     runs-on: ubuntu-latest
 
     steps:
-      - name: Descargar codigo
+      - name: Descargar repositorio
         uses: actions/checkout@v6
 
       - name: Instalar Python
@@ -29,14 +28,51 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Mostrar informacion
+      - name: Comprobar archivos
         run: |
-          echo "Iniciando STARK-CI"
-          python --version
-          echo "Verificando el multiverso"
+          python -m py_compile multiverso.py
+          python -m py_compile generar_informe.py
 
-      - name: Ejecutar pruebas
+  ejecutar-pruebas:
+    name: Ejecutar pruebas unitarias
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v6
+
+      - name: Instalar Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Comprobar el multiverso
         run: python -m unittest discover -s tests -v
 
-      - name: Mision completada
-        run: echo "El multiverso ha superado las pruebas"
+  generar-informe:
+    name: Generar informe del multiverso
+    runs-on: ubuntu-latest
+
+    needs:
+      - validar-codigo
+      - ejecutar-pruebas
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v6
+
+      - name: Instalar Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Crear informe
+        run: python generar_informe.py
+
+      - name: Publicar informe descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe-stark-multiverso
+          path: informe_multiverso.txt
+          if-no-files-found: error
+          retention-days: 7
