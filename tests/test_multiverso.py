@@ -1,0 +1,41 @@
+
+import unittest
+from multiverso import (
+    obtener_heroes,
+    contar_heroes,
+    agregar_heroe,
+    existe_heroe
+)
+
+
+class TestMultiverso(unittest.TestCase):
+
+    def test_obtener_heroes(self):
+        self.assertIn("Iron Man", obtener_heroes("Tierra-616"))
+
+    def test_universo_desconocido(self):
+        self.assertEqual(obtener_heroes("Tierra-000"), [])
+
+    def test_contar_heroes(self):
+        self.assertEqual(contar_heroes("Tierra-838"), 2)
+
+    def test_agregar_heroe(self):
+        agregar_heroe("Tierra-Test", "Wolverine")
+        self.assertEqual(contar_heroes("Tierra-Test"), 1)
+
+    def test_existe_heroe(self):
+        self.assertTrue(existe_heroe("Tierra-616", "Thor"))
+
+    def test_evitar_duplicados(self):
+        cantidad_inicial = contar_heroes("Tierra-616")
+        agregar_heroe("Tierra-616", "Thor")
+
+        self.assertEqual(
+            contar_heroes("Tierra-616"),
+            cantidad_inicial
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
+
