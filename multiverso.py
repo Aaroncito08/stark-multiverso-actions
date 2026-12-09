@@ -1,6 +1,6 @@
 
 # STARK MULTIVERSO
-# Sistema de gestión de héroes
+# Sistema de gestion de heroes
 
 universos = {
     "Tierra-616": ["Iron Man", "Thor", "Hulk"],
@@ -10,17 +10,17 @@ universos = {
 
 
 def obtener_heroes(universo):
-    """Devuelve los héroes de un universo."""
+    """Devuelve los heroes de un universo."""
     return universos.get(universo, [])
 
 
 def contar_heroes(universo):
-    """Cuenta cuántos héroes tiene un universo."""
+    """Cuenta cuantos heroes tiene un universo."""
     return len(obtener_heroes(universo))
 
 
 def agregar_heroe(universo, heroe):
-    """Incorpora un héroe a un universo."""
+    """Incorpora un heroe a un universo."""
     if universo not in universos:
         universos[universo] = []
 
@@ -31,7 +31,7 @@ def agregar_heroe(universo, heroe):
 
 
 def existe_heroe(universo, heroe):
-    """Comprueba si un héroe existe en un universo."""
+    """Comprueba si un heroe existe en un universo."""
     return heroe in obtener_heroes(universo)
 
 
@@ -39,4 +39,4 @@ if __name__ == "__main__":
     print("=== SISTEMA STARK MULTIVERSO ===")
 
     for nombre in universos:
-        print(f"{nombre}: {contar_heroes(nombre)} héroes")
+        print(f"{nombre}: {contar_heroes(nombre)} heroes")
