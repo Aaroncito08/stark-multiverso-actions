@@ -35,7 +35,13 @@ class TestMultiverso(unittest.TestCase):
             cantidad_inicial
         )
 
+    def test_universo_spiderman(self):
+        heroes = obtener_heroes("Tierra-120703")
+
+        self.assertIn("Spider-Man", heroes)
+        self.assertIn("Gwen Stacy", heroes)
+        self.assertEqual(contar_heroes("Tierra-120703"), 2)
+
 
 if __name__ == "__main__":
     unittest.main()
-
