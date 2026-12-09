@@ -42,6 +42,14 @@ class TestMultiverso(unittest.TestCase):
         self.assertIn("Gwen Stacy", heroes)
         self.assertEqual(contar_heroes("Tierra-120703"), 2)
 
+    def test_universo_asgard(self):
+        heroes = obtener_heroes("Tierra-Asgard")
+
+        self.assertIn("Thor", heroes)
+        self.assertIn("Valkyrie", heroes)
+        self.assertIn("Heimdall", heroes)
+        self.assertEqual(contar_heroes("Tierra-Asgard"), 3)
+
 
 if __name__ == "__main__":
     unittest.main()
