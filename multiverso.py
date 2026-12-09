@@ -32,7 +32,7 @@ def agregar_heroe(universo, heroe):
 
 def existe_heroe(universo, heroe):
     """Comprueba si un heroe existe en un universo."""
-    return False  # Error intencionado provocado por Ultron
+    return heroe in obtener_heroes(universo)
 
 
 if __name__ == "__main__":
