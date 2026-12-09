@@ -12,6 +12,23 @@ universos = {
     "Tierra-Mística": ["Doctor Strange", "Wong", "America Chavez"]
 }
 
+# Puntuaciones ficticias para el reto individual
+poderes_heroes = {
+    "Iron Man": 90,
+    "Thor": 100,
+    "Hulk": 95,
+    "Doctor Strange": 98,
+    "Capitana Marvel": 100,
+    "Spider-Man": 85,
+    "Ant-Man": 75,
+    "Gwen Stacy": 80,
+    "Valkyrie": 90,
+    "Heimdall": 82,
+    "Miles Morales": 82,
+    "Wong": 88,
+    "America Chavez": 92
+}
+
 
 def obtener_heroes(universo):
     """Devuelve los heroes de un universo."""
@@ -39,8 +56,26 @@ def existe_heroe(universo, heroe):
     return heroe in obtener_heroes(universo)
 
 
+def calcular_poder_total(universo):
+    """Calcula el poder total de los heroes de un universo."""
+
+    if not isinstance(universo, str):
+        raise TypeError("El universo debe ser un texto")
+
+    heroes = obtener_heroes(universo)
+
+    total = sum(
+        poderes_heroes.get(heroe, 0)
+        for heroe in heroes
+    )
+
+    return total
+
+
 if __name__ == "__main__":
     print("=== SISTEMA STARK MULTIVERSO ===")
 
     for nombre in universos:
-        print(f"{nombre}: {contar_heroes(nombre)} heroes")
+        print(
+            f"{nombre}: {contar_heroes(nombre)} heroes"
+        )

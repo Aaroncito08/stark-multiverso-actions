@@ -4,7 +4,8 @@ from multiverso import (
     obtener_heroes,
     contar_heroes,
     agregar_heroe,
-    existe_heroe
+    existe_heroe,
+    calcular_poder_total
 )
 
 
@@ -64,6 +65,24 @@ class TestMultiverso(unittest.TestCase):
         self.assertIn("Wong", heroes)
         self.assertIn("America Chavez", heroes)
         self.assertEqual(contar_heroes("Tierra-Mística"), 3)
+
+    # RETO INDIVIDUAL: CALCULAR PODER TOTAL
+
+    def test_poder_total_normal(self):
+        self.assertEqual(
+            calcular_poder_total("Tierra-616"),
+            285
+        )
+
+    def test_poder_total_universo_desconocido(self):
+        self.assertEqual(
+            calcular_poder_total("Tierra-000"),
+            0
+        )
+
+    def test_poder_total_entrada_incorrecta(self):
+        with self.assertRaises(TypeError):
+            calcular_poder_total(123)
 
 
 if __name__ == "__main__":
